@@ -4,6 +4,9 @@ require("dotenv").config();
 
 const app = express();
 app.use(express.json());
+app.get("/", (req, res) => {
+  res.send("Backend API is running ");
+});
 
 mongoose.connect(process.env.MONGO_URI)
 .then(()=>console.log("Database connected"))
